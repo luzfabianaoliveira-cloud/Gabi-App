@@ -1227,7 +1227,7 @@ const weeksOf=s=>{const n=paths()[s].length,per=Math.ceil(n/4);return [0,1,2,3].
 const nodeName=([a,l])=>{const A=ACT[a];const L=A.lv.find(x=>x.id===l)||{};return A.lv.length>1?`${A.n} · ${L.name||l}`:A.n};
 function pathDone(act,lv,st){const s=subjOf(act);if(!s||!paths()[s])return '';S.path=S.path||{};const i=pathPos(s),n=paths()[s][i];if(!n||n[0]!==act||n[1]!==lv)return '';
  if(st<2)return `<div class="tip">📅 Get <b>2 stars</b> to unlock the next step of your month plan.</div>`;S.path[s]=i+1;save();
- return `<div class="tip ok">📅 Month plan: step ${i+1} done! ${i+1>=paths()[s].length?'🏆 You finished the whole month!':'Next step unlocked.'}</div>`}
+ return `<div class="tip ok">📅 Month plan: step ${i+1} done! ${i+1>=paths()[s].length?'🏆 You finished the whole month!':'Next step unlocked.'}</div>${s==='code'?'<button class="af-cta" data-af="mini-game">🎮 Create your mini-game!</button>':''}`}
 function startNode(s,i){const n=paths()[s][i];const A=ACT[n[0]];if(A.screen)go(A.screen,{act:n[0],lv:n[1]});else startLesson(n[0],n[1])}
 function planRow(s){const p=paths()[s],i=pathPos(s),w=Math.min(4,Math.floor(i/Math.ceil(p.length/4))+1);const S_=SUBJ.find(x=>x[0]===s);
  return `<button class="row plan" data-plan="${s}"><span class="ic">📅</span><span class="tx"><span class="nm">Month plan · ${S_[1]}</span><br><span class="sb">${i>=p.length?'All done! 🏆':`Week ${w} of 4 · Next: ${nodeName(p[i])}`}</span><span class="mbar wide"><i style="width:${i/p.length*100}%"></i></span></span><span class="cnt">${i}/${p.length}</span></button>`}
@@ -1313,5 +1313,5 @@ const init=()=>{const tc=document.querySelector('.top .chip');tc?tc.parentNode.i
 document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init();
 })();
 </script>
-<script>window.AGE_FEATURES={age:8,name:'Gabriela'};</script><script src="./age-features.js?v=guided-reading-fr-pt-20261216" defer></script>
+<script>window.AGE_FEATURES={age:8,name:'Gabriela'};</script><script src="./age-features.js?v=coding-mini-games-20261216" defer></script>
 </body></html>
