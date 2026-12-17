@@ -858,11 +858,6 @@ const ACT={
  'code-pattern':{w:'code',n:'Patterns',ic:'🔷',sub:'Spot the rule – what comes next?',lv:CLV,len:8,gen:genPattern},
  'code-algo':{w:'code',n:'Algorithms',ic:'📋',sub:'Put the steps in the right order',lv:[{id:'easy',name:'Level 1 · 4 steps',ic:'🟢'},{id:'hard',name:'Level 2 · 5–6 steps',ic:'🔴'}],len:5,gen:genAlgo},
  'code-vars':{w:'code',n:'Variables',ic:'📦',sub:'Boxes that store numbers',lv:CLV,len:8,gen:genVars},
- 'pn-play':{w:'hob',n:'Play piano (I listen!)',ic:'🎹',sub:'Play on your real piano – I hear and correct you',lv:SONGS.map(x=>({id:x.id,name:x.t,ic:x.book?'📖':'🎵',sub:x.book?'From your lesson book':x.g?'G 5-finger position':'C 5-finger position'})),screen:'piano'},
- 'pn-notes':{w:'hob',n:'Read the notes',ic:'🎼',sub:'Name notes on the treble & bass staff',lv:CLV,len:8,gen:genPnNotes},
- 'pn-theory':{w:'hob',n:'Music theory',ic:'🎵',sub:'Beats, dynamics, 5-finger positions, transposing',lv:CLV,len:8,gen:genPnTh},
- 'jj':{w:'hob',n:'Jiu-jitsu',ic:'🥋',sub:'Points, positions, submissions & escapes',lv:[{id:'pts',name:'Points & scoreboard',ic:'🔢'},{id:'pos',name:'Positions & moves',ic:'🤼'},{id:'steps',name:'Step by step',ic:'👣'},{id:'mix',name:'Mixed challenge',ic:'🏆'}],len:8,gen:genJJ},
- 'gym':{w:'hob',n:'Gymnastics',ic:'🤸',sub:'Apparatus, shapes, skills & judging',lv:[{id:'skills',name:'Gymnastics quiz',ic:'🤸'},{id:'steps',name:'Step by step',ic:'👣'}],len:8,gen:genGym}
 };
 
 /* ================= BADGES ================= */
@@ -920,7 +915,6 @@ function scrHome(){const pct=Math.min(100,S.dayxp/GOAL*100);const la=S.lastAct&&
  <div class="big2"><button class="world w-ar" data-go="ar"><span class="w1 ar">أ ب ت</span><span><span class="w2">Arabic</span><br><span class="w3">Letters, sounds, words</span></span></button>
  <button class="world w-fr" data-go="fr"><span class="w1">Aa Éé</span><span><span class="w2">French</span><br><span class="w3">Léo et Théo words</span></span></button></div>
  <h3>Code & logic</h3><div class="big2" style="margin-top:0"><button class="world w-code" data-go="code"><span class="w1">🤖 🔁 🐞</span><span><span class="w2">Code Lab</span><br><span class="w3">Robots, loops, bugs, if/else, patterns – think like a programmer!</span></span></button></div>
- <h3>My hobbies</h3><div class="big2" style="margin-top:0"><button class="world w-hob" data-go="hob"><span class="w1">🎹 🥋 🤸</span><span><span class="w2">Music & sports</span><br><span class="w3">Play piano (I listen!), jiu-jitsu and gymnastics</span></span></button></div>
  <h3>Exam revision</h3><div class="grid">${Object.entries(ACT).filter(([,a])=>a.w==='rev').map(([k,a])=>`<button class="tile" data-act="${k}"><span class="ic">${a.ic}</span><span class="nm">${a.n}</span>${starsHtml(bestOf(k))}</button>`).join('')}</div>`);
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>openAct(b.dataset.act));
@@ -1206,7 +1200,7 @@ function insights(){const R_=S.rounds||{};const avg=a=>a.reduce((x,y)=>x+y,0)/a.
  ${miss.length?`<h4 style="margin-top:12px">❌ Recent mistakes</h4>${miss.map(m=>`<div class="lrow miss"><span>${m.q}</span><b>✔ ${m.a||'–'}</b></div>`).join('')}`:''}</div>`}
 
 /* ================= MONTH PLAN (4-week path per subject) ================= */
-const SUBJ=[['ar','Arabic','ع'],['fr','French','🇫🇷'],['maths','Maths','🧮'],['english','English','📚'],['science','Science','🔬'],['code','Code Lab','💻'],['hob','Music & sports','🎹'],['uae','UAE Social Studies','🇦🇪'],['hum','Humanities','🌍'],['comp','Computing','🖥️']];
+const SUBJ=[['ar','Arabic','ع'],['fr','French','🇫🇷'],['maths','Maths','🧮'],['english','English','📚'],['science','Science','🔬'],['code','Code Lab','💻'],['uae','UAE Social Studies','🇦🇪'],['hum','Humanities','🌍'],['comp','Computing','🖥️']];
 function buildPaths(){const P={};
  const ar=[];AR_GROUPS.filter(g=>g.id!=='all').forEach(g=>ar.push(['ar-listen',g.id],['ar-trace',g.id],['ar-forms',g.id],['ar-harakat',g.id],['ar-read',g.id]));ar.push(['ar-build','all'],['ar-trace','words'],['ar-listen','all'],['ar-read','all']);P.ar=ar;
  const fr=[];Object.keys(FR).forEach((t,i)=>{fr.push(['fr-listen',t],['fr-read',t],[i%2?'fr-trace':'fr-spell',t]);if(i%2)fr.push(['fr-talk','all'])});fr.push(['fr-read','mix']);P.fr=fr;
